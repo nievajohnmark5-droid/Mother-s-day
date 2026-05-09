@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mother's Day | Surprise Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('https://i.pinimg.com/736x/7d/dc/11/7ddc11a72802d2d549c4e380bb5d22ad.jpg') no-repeat center center;
+            background-size: cover;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(4px);
+            z-index: 0;
+        }
+
+        .card-scene {
+            position: relative;
+            width: 1000px;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        /* The Envelope Wrapper */
+        .envelope-wrapper {
+            position: relative;
+            width: 450px;
+            height: 320px;
+            perspective: 1500px;
+            cursor: pointer;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+
+        /* Slide envelope to the LEFT when active */
+        .active .envelope-wrapper {
+            transform: translateX(-240px) rotate(-5deg) scale(0.85);
+        }
+
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 5%;
+            width: 90%;
+            height: 90%;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+            transition: all 1.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            
+            z-index: 1; 
+            opacity: 0; 
+            transform: translate(0, 0) scale(0.5);
+            pointer-events: none;
+            
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Pop letter to the RIGHT when active */
+        .active .letter {
+            opacity: 1;
+            z-index: 15;
+            transform: translate(500px, 0px) scale(1.3); 
+            min-height: 550px;
+            width: 420px;
+            pointer-events: auto;
+        }
+
+        .envelope-img {
+            position: absolute;
+            inset: 0;
+            background: url('https://static.vecteezy.com/system/resources/previews/047/529/936/non_2x/envelope-with-brown-paper-on-transparent-background-free-png.png') no-repeat center center;
+            background-size: 100% 100%;
+            z-index: 2;
+            filter: drop-shadow(0 15px 40px rgba(0,0,0,0.4));
+        }
+
+        /* Typography */
+        .letter h1 { 
+            font-family: 'Dancing Script', cursive; 
+            color: #b33939; 
+            font-size: 2.8rem; 
+            margin-bottom: 5px;
+        }
+
+        .letter p { 
+            font-size: 1rem; 
+            color: #444; 
+            line-height: 1.6; 
+            font-style: italic;
+        }
+
+        .visuals { 
+            margin: 10px 0; 
+            font-size: 2.2rem; 
+            display: flex; 
+            gap: 15px; 
+        }
+        
+        .slideshow {
+            width: 100%;
+            height: 190px;
+            position: relative;
+            margin: 10px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .slideshow img {
+            width: 100%; height: 100%; object-fit: cover;
+            position: absolute; opacity: 0; transition: opacity 1.5s ease-in-out;
+        }
+
+        .slideshow img.active { opacity: 1; }
+
+        /* Background Music Control Bar */
+        .music-bar {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            border: 1px solid rgba(179, 57, 57, 0.2);
+        }
+
+        #musicBtn {
+            cursor: pointer;
+            border: none;
+            background: #b33939;
+            color: white;
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        #musicBtn:hover { background: #8e2e2e; }
+
+        .hint-text {
+            position: absolute;
+            bottom: -80px;
+            width: 100%;
+            text-align: center;
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+            animation: floating 2.5s infinite ease-in-out;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Soft, Sentimental Mother's Day Appropriate Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-memories.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="music-bar">
+        <span style="font-size: 20px;">🌹</span>
+        <button onclick="toggleMusic()" id="musicBtn">Play Music</button>
+    </div>
+
+    <div class="card-scene" id="scene">
+        <div class="envelope-wrapper" onclick="openSurprise()">
+            <div class="letter">
+                <div>
+                    <h1>Happy Mother's Day</h1>
+                    <p>"Happy Mother's day Ma! 
+Thank you for providing everything for us, specially for our education. Thank you for the love the you always pour to us, sorry for the times that we don't have so much time to talk to you or call you because of our studies. Remember that we love you always! and may God Bless you always with good health and strength to always continue and always find joy in life. We lovee you so much, ingat ka palagi dyan ma! love you!!"</p>
+                </div>
+                
+                <div class="visuals">
+                    <span>🌸</span><span>💖</span><span>💐</span>
+                </div>
+
+                <div class="slideshow">
+                    <img src="https://scontent.fmnl11-1.fna.fbcdn.net/v/t39.30808-6/557628959_3623854404412250_5488860468454978661_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeF43c8uI6aVV43wKCxXtR9F5QpXJiIinuvlClcmIiKe63pPR4-8B8tGoUyGwEzh9PNhH3MfA3pIiuD2HqEYqseA&_nc_ohc=Kon1dofbwVQQ7kNvwH62Gcl&_nc_oc=AdqgbPoy-pR0mkeiiVIt7apptrKJPExF_dseAmlNzAtTXEgbfR0nikmQh_Sk0X_iX2Y&_nc_zt=23&_nc_ht=scontent.fmnl11-1.fna&_nc_gid=w-p9RpQLxAuO87SQKcEnRg&_nc_ss=7b2a8&oh=00_Af5f3ph1YAPcpzdD_22fR-a-m_OPQFIYN_65SqAgVhfecg&oe=6A053D84" class="active">
+                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600">
+                    <img src="https://images.unsplash.com/photo-1464306208223-e0b4495a5553?w=600">
+                </div>
+
+                <div style="font-family: 'Dancing Script'; font-size: 1.8rem; color: #b33939;">With all my love, John  & Justine</div>
+            </div>
+
+            <div class="envelope-img"></div>
+            <div class="hint-text" id="hint">Click to open your surprise</div>
+        </div>
+    </div>
+
+    <script>
+        let slideshowRun = false;
+        const music = document.getElementById('bgMusic');
+        const btn = document.getElementById('musicBtn');
+
+        function openSurprise() {
+            const scene = document.getElementById('scene');
+            const hint = document.getElementById('hint');
+            
+            scene.classList.toggle('active');
+            
+            if(scene.classList.contains('active')) {
+                // Play music automatically when card opens
+                music.play();
+                btn.innerText = "Pause Music";
+                hint.style.opacity = "0";
+                
+                if(!slideshowRun) {
+                    startSlideshow();
+                    slideshowRun = true;
+                }
+            } else {
+                hint.style.opacity = "1";
+            }
+        }
+
+        function toggleMusic() {
+            if (music.paused) { 
+                music.play(); 
+                btn.innerText = "Pause Music"; 
+            } else { 
+                music.pause(); 
+                btn.innerText = "Play Music"; 
+            }
+        }
+
+        function startSlideshow() {
+            const imgs = document.querySelectorAll('.slideshow img');
+            let i = 0;
+            setInterval(() => {
+                imgs[i].classList.remove('active');
+                i = (i + 1) % imgs.length;
+                imgs[i].classList.add('active');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
